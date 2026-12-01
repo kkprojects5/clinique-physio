@@ -63,7 +63,7 @@ jobs:
           Compress-Archive -Path publish\* -DestinationPath "installer-output\CliniquePhysio-Accueil-${{ steps.version.outputs.value }}-portable.zip"
           Get-ChildItem installer-output
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: desktop
           path: installer-output/*
@@ -126,7 +126,7 @@ jobs:
           cp android/app/build/outputs/apk/release/app-release.apk "../apk-output/CliniquePhysio-${version}.apk"
           ls -l ../apk-output
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: android
           path: apk-output/*.apk
